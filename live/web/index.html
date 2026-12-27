@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoxLens</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M8 12h8"/></svg>VoxLens</h1>
+    <nav class="tabs" aria-label="Сцены"></nav>
+    <button class="open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>Своё видео</button>
+    <input class="file" type="file" accept="video/*,.mkv" aria-label="Выбрать своё видео" hidden>
+  </header>
+
+  <main class="stage">
+    <div class="shot">
+      <video class="clear" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+      <video class="weak" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+      <div class="faces" role="group" aria-label="Люди в кадре"></div>
+    </div>
+    <div class="notice" role="status" hidden>
+      <p class="text"></p>
+      <div class="bar" hidden><i></i></div>
+      <div class="actions"></div>
+    </div>
+  </main>
+
+  <section class="people" aria-label="Субтитры каждого человека"></section>
+  <section class="check" aria-label="Сверка выбранного человека">
+    <p class="score"></p>
+    <div class="lines" tabindex="0"></div>
+  </section>
+
+  <footer class="player">
+    <button class="play" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    <output class="time">0:00 / 0:00</output>
+    <span class="late" role="status" hidden>считаю</span>
+    <input class="line" type="range" min="0" max="1" step="0.04" value="0" aria-label="Время">
+    <label class="squeeze"><input type="checkbox" role="switch"><i></i>Сжать видео</label>
+    <button class="tool sound" type="button" aria-pressed="false" aria-label="Выключить звук" title="Выключить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="waves" d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.7a7.6 7.6 0 0 1 0 10.6"/><path class="cross" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></svg></button>
+    <button class="tool wide" type="button" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </footer>
+
+  <div class="drop" hidden><p>Отпустите файл, чтобы открыть видео</p></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
